@@ -1,0 +1,16 @@
+# Digitaliza Aí - Robots.txt
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://digitaliza-ai.vercel.app/sitemap.xml
+
+# Páginas importantes
+Allow: /pages/
+Allow: /assets/
+
+# Bloquear arquivos sensíveis (se houver)
+Disallow: /assets/docs/
+
+# Crawl-delay (opcional)
+Crawl-delay: 1

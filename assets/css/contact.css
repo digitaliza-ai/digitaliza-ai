@@ -1,0 +1,642 @@
+/* Layout Lado a Lado - Cards Esquerda, Formulário Direita */
+.contato-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: clamp(40px, 5vw, 60px);
+  align-items: start;
+  margin-bottom: clamp(60px, 8vw, 100px);
+  min-height: 600px; /* Altura mínima para garantir proporção */
+}
+
+/* Cards à Esquerda */
+.contato-cards-side {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(15px, 2vw, 20px); /* Reduzi o gap entre os cards */
+  height: 100%;
+  justify-content: space-between; /* Distribui os cards uniformemente */
+}
+
+.contato-cards-side .contato-card {
+  background: var(--branco);
+  border-radius: 16px;
+  padding: clamp(20px, 2.5vw, 25px) clamp(15px, 2vw, 20px); /* Padding reduzido */
+  text-align: left;
+  box-shadow: var(--sombra);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  border-top: 4px solid var(--verde);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  flex: 1; /* Faz cada card crescer igualmente */
+  min-height: 140px; /* Altura mínima reduzida */
+  height: auto;
+}
+
+.contato-cards-side .contato-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(39, 174, 96, 0.05),
+    transparent
+  );
+  transition: left 0.6s ease;
+}
+
+.contato-cards-side .contato-card:hover::before {
+  left: 100%;
+}
+
+.contato-cards-side .contato-card:hover {
+  transform: translateY(-3px); /* Efeito mais sutil */
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.contato-cards-side .contato-card.azul {
+  border-top-color: var(--azul);
+}
+
+.contato-cards-side .contato-icon {
+  font-size: clamp(1.5rem, 2.5vw, 1.8rem); /* Ícone menor */
+  color: var(--verde);
+  background: var(--verde-claro);
+  width: clamp(50px, 6vw, 60px); /* Tamanho reduzido */
+  height: clamp(50px, 6vw, 60px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  margin: 0 0 1rem 0; /* Margin reduzida */
+  transition: all 0.3s ease;
+}
+
+.contato-cards-side .contato-card:hover .contato-icon {
+  transform: scale(1.05); /* Efeito mais sutil */
+  background: var(--verde-gradiente);
+  color: var(--branco);
+}
+
+.contato-cards-side .contato-card.azul .contato-icon {
+  color: var(--azul);
+  background: var(--azul-claro);
+}
+
+.contato-cards-side .contato-card.azul:hover .contato-icon {
+  background: var(--azul-gradiente);
+  color: var(--branco);
+}
+
+.contato-cards-side .contato-card h3 {
+  font-size: clamp(1.1rem, 1.8vw, 1.3rem); /* Fonte menor */
+  color: var(--cinza-tech);
+  margin-bottom: 0.8rem; /* Margin reduzida */
+  font-weight: 600;
+}
+
+.contato-cards-side .contato-info {
+  margin-bottom: 1rem; /* Margin reduzida */
+  flex-grow: 1;
+}
+
+.contato-cards-side .contato-info p {
+  margin-bottom: 0.3rem; /* Margin reduzida */
+  font-size: clamp(0.85rem, 1.3vw, 0.9rem); /* Fonte menor */
+  line-height: 1.3; /* Line-height ajustado */
+}
+
+.contato-cards-side .contato-info strong {
+  color: var(--cinza-tech);
+  font-weight: 600;
+  font-size: clamp(0.9rem, 1.4vw, 1rem); /* Fonte ajustada */
+}
+
+.contato-cards-side .btn {
+  padding: 8px 16px; /* Padding reduzido */
+  font-size: 0.85rem; /* Fonte menor */
+  min-width: auto;
+  width: fit-content;
+  align-self: flex-start;
+  border-radius: 6px; /* Border-radius menor */
+  transition: all 0.3s ease;
+}
+
+.contato-cards-side .btn:hover {
+  transform: translateY(-1px); /* Efeito mais sutil */
+  box-shadow: 0 3px 10px rgba(39, 174, 96, 0.3);
+}
+
+/* Formulário à Direita - Ajustado para altura compatível */
+.formulario-side {
+  position: sticky;
+  top: 120px;
+  height: fit-content;
+  min-height: 500px; /* Altura mínima reduzida */
+}
+
+.formulario-side .formulario-contato {
+  background: var(--branco);
+  padding: clamp(30px, 4vw, 40px); /* Padding ajustado */
+  border-radius: 20px;
+  box-shadow: var(--sombra-tech);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  margin: 0;
+  height: 100%;
+  min-height: 500px; /* Compatível com a altura dos cards */
+  display: flex;
+  flex-direction: column;
+}
+
+.formulario-side .formulario-header {
+  text-align: center;
+  margin-bottom: clamp(20px, 3vw, 30px); /* Margin ajustada */
+}
+
+.formulario-side .formulario-header h3 {
+  font-size: clamp(1.3rem, 2.2vw, 1.6rem); /* Fonte ajustada */
+  color: var(--cinza-tech);
+  margin-bottom: 0.8rem;
+  font-weight: 600;
+}
+
+.formulario-side .formulario-header p {
+  color: var(--cinza);
+  font-size: clamp(0.9rem, 1.4vw, 1rem); /* Fonte ajustada */
+}
+
+.formulario-side .form-group {
+  margin-bottom: 1.2rem; /* Margin ajustada */
+}
+
+.formulario-side .form-group label {
+  display: block;
+  margin-bottom: 0.4rem; /* Margin reduzida */
+  font-weight: 500;
+  color: var(--cinza-tech);
+  font-size: 0.9rem; /* Fonte menor */
+}
+
+.formulario-side .form-control {
+  width: 100%;
+  padding: 10px 12px; /* Padding reduzido */
+  border: 2px solid var(--borda);
+  border-radius: 8px; /* Border-radius menor */
+  font-size: 0.95rem; /* Fonte ajustada */
+  transition: all 0.3s ease;
+  background: var(--cinza-claro);
+  font-family: inherit;
+}
+
+.formulario-side .form-control:focus {
+  outline: none;
+  border-color: var(--verde);
+  background: var(--branco);
+  box-shadow: 0 0 0 3px rgba(39, 174, 96, 0.1); /* Shadow reduzido */
+}
+
+.formulario-side textarea.form-control {
+  min-height: 100px; /* Altura reduzida */
+  resize: vertical;
+  line-height: 1.4; /* Line-height ajustado */
+}
+
+.formulario-side select.form-control {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236c757d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 12px; /* Tamanho reduzido */
+}
+
+.formulario-side .btn-submit {
+  width: 100%;
+  padding: 12px; /* Padding reduzido */
+  background: var(--verde-gradiente);
+  color: var(--branco);
+  border: none;
+  border-radius: 8px; /* Border-radius menor */
+  font-size: 1rem; /* Fonte ajustada */
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  margin-top: auto; /* Empurra para baixo */
+}
+
+.formulario-side .btn-submit::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  transition: left 0.5s ease;
+}
+
+.formulario-side .btn-submit:hover::before {
+  left: 100%;
+}
+
+.formulario-side .btn-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(39, 174, 96, 0.4); /* Shadow ajustado */
+}
+
+/* Ajustes de responsividade para manter proporção */
+@media (max-width: 1024px) {
+  .contato-layout {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    min-height: auto;
+  }
+
+  .contato-cards-side {
+    flex-direction: row;
+    overflow-x: auto;
+    padding-bottom: 15px;
+    gap: 15px;
+    height: auto;
+  }
+
+  .contato-cards-side .contato-card {
+    min-width: 280px;
+    flex-shrink: 0;
+    min-height: 200px;
+    flex: none; /* Remove flex para layout horizontal */
+  }
+
+  .formulario-side {
+    position: static;
+    min-height: auto;
+  }
+
+  .formulario-side .formulario-contato {
+    min-height: auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .contato-cards-side {
+    flex-direction: column;
+    overflow-x: visible;
+    gap: 15px;
+  }
+
+  .contato-cards-side .contato-card {
+    min-width: auto;
+    text-align: center;
+    min-height: 160px;
+  }
+
+  .contato-cards-side .contato-icon {
+    margin: 0 auto 1rem auto;
+  }
+
+  .contato-cards-side .btn {
+    align-self: center;
+  }
+
+  .formulario-side .formulario-contato {
+    padding: 20px 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .contato-layout {
+    gap: 20px;
+  }
+
+  .contato-cards-side .contato-card {
+    padding: 15px;
+    min-height: 140px;
+  }
+
+  .formulario-side .formulario-contato {
+    padding: 15px;
+  }
+
+  .formulario-side .form-control {
+    padding: 8px 10px;
+  }
+
+  .formulario-side textarea.form-control {
+    min-height: 80px;
+  }
+}
+
+/* Mapa de Localização */
+.localizacao {
+  margin-top: clamp(40px, 6vw, 80px);
+  text-align: center;
+}
+
+.localizacao h3 {
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  color: var(--cinza-tech);
+  margin-bottom: 1.5rem;
+  font-weight: 600;
+}
+
+.localizacao p {
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  color: var(--cinza);
+  margin-bottom: 2rem;
+}
+
+.mapa-container {
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--sombra-tech);
+  height: clamp(250px, 40vw, 400px);
+  background: linear-gradient(135deg, var(--cinza-claro) 0%, #e9ecef 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+  max-width: 800px;
+  border: 1px solid var(--borda);
+  position: relative;
+}
+
+.mapa-container iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+/* FAQ de Contato */
+.faq-contato {
+  margin-top: clamp(40px, 6vw, 80px);
+  background: var(--branco);
+  padding: clamp(40px, 5vw, 60px);
+  border-radius: 20px;
+  box-shadow: var(--sombra);
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.faq-header {
+  text-align: center;
+  margin-bottom: clamp(30px, 4vw, 50px);
+}
+
+.faq-header h3 {
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  color: var(--cinza-tech);
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.faq-header p {
+  color: var(--cinza);
+  font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+}
+
+.faq-item {
+  margin-bottom: 2rem;
+  border-bottom: 1px solid var(--borda);
+  padding-bottom: 1.5rem;
+  transition: all 0.3s ease;
+}
+
+.faq-item:last-child {
+  margin-bottom: 0;
+  border-bottom: none;
+}
+
+.faq-item:hover {
+  border-color: var(--verde);
+}
+
+.faq-pergunta {
+  font-weight: 600;
+  color: var(--cinza-tech);
+  margin-bottom: 0.8rem;
+  font-size: clamp(1.1rem, 1.8vw, 1.3rem);
+  cursor: pointer;
+  position: relative;
+  padding-right: 2rem;
+}
+
+.faq-pergunta::after {
+  content: "+";
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.5rem;
+  color: var(--verde);
+  transition: transform 0.3s ease;
+}
+
+.faq-item.active .faq-pergunta::after {
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.faq-resposta {
+  color: var(--cinza);
+  line-height: 1.6;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease, opacity 0.3s ease;
+  opacity: 0;
+}
+
+.faq-item.active .faq-resposta {
+  max-height: 500px;
+  opacity: 1;
+}
+
+/* Responsividade */
+@media (max-width: 1024px) {
+  .contato-layout {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .contato-cards-side {
+    flex-direction: row;
+    overflow-x: auto;
+    padding-bottom: 15px;
+    gap: 20px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--verde) var(--cinza-claro);
+  }
+
+  .contato-cards-side::-webkit-scrollbar {
+    height: 6px;
+  }
+
+  .contato-cards-side::-webkit-scrollbar-track {
+    background: var(--cinza-claro);
+    border-radius: 3px;
+  }
+
+  .contato-cards-side::-webkit-scrollbar-thumb {
+    background: var(--verde);
+    border-radius: 3px;
+  }
+
+  .contato-cards-side .contato-card {
+    min-width: 300px;
+    flex-shrink: 0;
+  }
+
+  .formulario-side {
+    position: static;
+  }
+}
+
+@media (max-width: 768px) {
+  .contato-cards-side {
+    flex-direction: column;
+    overflow-x: visible;
+  }
+
+  .contato-cards-side .contato-card {
+    min-width: auto;
+    text-align: center;
+  }
+
+  .contato-cards-side .contato-icon {
+    margin: 0 auto 1.5rem auto;
+  }
+
+  .contato-cards-side .btn {
+    align-self: center;
+  }
+
+  .formulario-side .formulario-contato {
+    padding: 25px 20px;
+  }
+
+  .localizacao,
+  .faq-contato {
+    margin: 40px 10px 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .contato-layout {
+    gap: 30px;
+  }
+
+  .contato-cards-side .contato-card {
+    padding: 20px 15px;
+    min-height: 200px;
+  }
+
+  .formulario-side .formulario-contato {
+    padding: 20px 15px;
+  }
+
+  .formulario-side .form-control {
+    padding: 10px 12px;
+  }
+}
+
+/* Animações específicas para o novo layout */
+.contato-cards-side .contato-card {
+  opacity: 0;
+  transform: translateX(-30px);
+  animation: fadeInLeft 0.8s ease forwards;
+}
+
+.formulario-side {
+  opacity: 0;
+  transform: translateX(30px);
+  animation: fadeInRight 0.8s ease forwards;
+  animation-delay: 0.3s;
+}
+
+.contato-cards-side .contato-card:nth-child(1) {
+  animation-delay: 0.1s;
+}
+.contato-cards-side .contato-card:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.contato-cards-side .contato-card:nth-child(3) {
+  animation-delay: 0.2s;
+}
+
+.localizacao,
+.faq-contato {
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeInUp 0.8s ease forwards;
+}
+
+.localizacao {
+  animation-delay: 0.4s;
+}
+.faq-contato {
+  animation-delay: 0.5s;
+}
+
+@keyframes fadeInLeft {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeInRight {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Estados de formulário */
+.form-loading .btn-submit {
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+.form-success .btn-submit {
+  background: var(--verde);
+}
+
+.form-error .form-control {
+  border-color: #e74c3c;
+}
+
+/* Acessibilidade - redução de movimento */
+@media (prefers-reduced-motion: reduce) {
+  .contato-card,
+  .formulario-side,
+  .localizacao,
+  .faq-contato,
+  .btn-submit,
+  .form-control {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* Remove estilos antigos conflitantes */
+.contato-grid,
+.form-grid {
+  display: none;
+}
